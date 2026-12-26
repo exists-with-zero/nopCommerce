@@ -72,6 +72,13 @@ hr {
     padding: 20px;
 }
 
+.page-title {
+    margin-bottom: 20px;
+    color: #444444;
+    font-size: 30px;
+    text-align: center;
+}
+
 .form-horizontal {
     padding: 0 60px;
 }
