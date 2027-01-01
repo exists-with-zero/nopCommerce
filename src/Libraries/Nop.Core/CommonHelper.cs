@@ -102,7 +102,7 @@ public partial class CommonHelper
     /// </summary>
     /// <param name="str">Input string</param>
     /// <param name="maxLength">Maximum length</param>
-    /// <param name="postfix">A string to add to the end if the original string was shorten</param>
+    /// <param name="postfix">A string to add to the end if the original string was shorten; it's omitted if it is longer than the maximum length</param>
     /// <returns>Input string if its length is OK; otherwise, truncated input string</returns>
     public static string EnsureMaximumLength(string str, int maxLength, string postfix = null)
     {
@@ -113,6 +113,10 @@ public partial class CommonHelper
             return str;
 
         var pLen = postfix?.Length ?? 0;
+
+        //the postfix doesn't fit into the maximum length, so truncate the input string only
+        if (pLen > maxLength)
+            return str[0..maxLength];
 
         var result = str[0..(maxLength - pLen)];
         if (!string.IsNullOrEmpty(postfix))
